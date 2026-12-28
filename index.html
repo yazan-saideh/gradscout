@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en" data-hosted="true">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#2864f6" />
+    <title>GradScout — CS jobs for students and new grads</title>
+    <link rel="icon" href="./mark.svg" />
+    <link rel="stylesheet" href="./style.css" />
+    <script type="module" src="./app.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap bar">
+        <a class="brand" href="./"><img src="./mark.svg" alt="" />Grad<span>Scout</span></a>
+        <nav aria-label="Jobs">
+          <button data-tab="feed" aria-current="page">
+            <i data-icon="briefcase-business"></i>Job feed
+          </button>
+          <button data-tab="saved">
+            <i data-icon="bookmark"></i>Saved<span class="badge" hidden></span>
+          </button>
+          <button data-tab="applied">
+            <i data-icon="circle-check"></i>Applied<span class="badge" hidden></span>
+          </button>
+        </nav>
+        <div class="actions">
+          <button id="status" title="View scan schedule and sources">
+            <span class="dot"></span><span id="updated">Connecting…</span>
+          </button>
+          <button id="refresh" class="iconBtn" title="Scan now" aria-label="Scan now">
+            <i data-icon="refresh-cw"></i>
+          </button>
+          <span class="divider"></span>
+          <button class="iconBtn" id="theme" aria-label="Toggle dark mode" title="Toggle dark mode">
+            <i data-icon="moon"></i>
+          </button>
+        </div>
+      </div>
+    </header>
+    <main class="wrap">
+      <section class="hero">
+        <h1>Find your next role</h1>
+        <p>Computer science jobs for students and new grads.</p>
+        <form role="search">
+          <i data-icon="search"></i>
+          <input
+            id="search"
+            type="search"
+            aria-label="Search jobs"
+            placeholder="Search job titles, companies, or keywords"
+            autocomplete="off"
+          />
+          <button class="primary">Search</button>
+        </form>
+      </section>
+      <div class="layout">
+        <div id="shade" hidden></div>
+        <aside aria-label="Job filters">
+          <div class="filterHead">
+            <h2><i data-icon="sliders-horizontal"></i>Filters</h2>
+            <button class="link" id="reset">Reset all</button
+            ><button class="iconBtn mobile" id="closeFilter" aria-label="Close filters">
+              <i data-icon="x"></i>
+            </button>
+          </div>
+          <div id="groups"></div>
+          <button id="showJobs" class="mobile primary">Show jobs</button>
+        </aside>
+        <section class="results" aria-label="Job listings">
+          <div class="toolbar">
+            <h2><span id="heading">Latest jobs</span> <span id="count" aria-live="polite">…</span></h2>
+            <button class="mobile control" id="filterBtn">
+              <i data-icon="sliders-horizontal"></i><span>Filters</span>
+            </button>
+            <label class="control sort">
+              <i data-icon="arrow-down-wide-narrow"></i>
+              <select id="sort" aria-label="Sort jobs">
+                <option value="new">Newest first</option>
+                <option value="old">Oldest first</option>
+                <option value="company">Company A–Z</option>
+              </select>
+              <i data-icon="chevron-down"></i>
+            </label>
+          </div>
+          <div id="notice" hidden></div>
+          <div id="list"></div>
+          <div id="more"></div>
+        </section>
+      </div>
+      <footer>
+        <span>GradScout</span
+        ><button id="sources"><i data-icon="layers"></i>Job sources &amp; scan schedule</button>
+      </footer>
+    </main>
+    <dialog id="modal" aria-labelledby="dialogHeading"><div id="detail"></div></dialog>
+    <div role="status" id="toast" hidden></div>
+  </body>
+</html>
